@@ -1,0 +1,596 @@
+.step1 {
+  padding: 0;
+  --rail: clamp(200px, 16vw, 256px);
+  --pad: clamp(15px, 1.75vw, 38px);
+  --gap: clamp(14px, 1.45vw, 32px);
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.explore {
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  align-items: stretch;
+  min-height: 100svh;
+}
+.rail {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 3.3vh, 44px) clamp(14px, 1.4vw, 26px);
+  background: #fff;
+  border-right: 1px solid #dedede;
+  box-shadow: 4px 0 16px #17171704;
+  z-index: 1;
+}
+.rail header {
+  padding: 0;
+  height: auto;
+  align-items: center;
+}
+.rail .brand {
+  font-size: clamp(21px, 1.65vw, 26px);
+  gap: 5px;
+  letter-spacing: -1.2px;
+}
+.rail .brand img {
+  width: 1.25em;
+}
+.rail .tools {
+  gap: 0;
+}
+.rail .tools button,
+.caption .icon {
+  width: 32px;
+  height: 34px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 9px;
+  color: #585858;
+}
+.rail .tools svg {
+  width: 18px;
+  height: 18px;
+}
+.phase {
+  flex: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 18px 0;
+}
+.plans {
+  width: 92%;
+  align-self: center;
+  max-height: 22svh;
+  margin-bottom: clamp(8px, 3.4vh, 38px);
+}
+.sights {
+  transform: translateY(var(--rise));
+  transition: transform 0.38s var(--bounce);
+}
+.sheet {
+  animation: placeSheet 0.46s var(--bounce) backwards;
+}
+@keyframes placeSheet {
+  from {
+    translate: 0 -16px;
+    opacity: 0;
+  }
+}
+.phaseSteps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  margin: 0 2px;
+}
+.phaseSteps:before {
+  content: "";
+  position: absolute;
+  inset: 18px 20px auto;
+  border-top: 1px dashed #cacaca;
+}
+.phaseSteps button {
+  position: relative;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: #828282;
+}
+.phaseSteps button span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #e0e0e0;
+  background: #fff;
+  box-shadow: 0 0 0 4px white;
+  transition: 0.25s;
+}
+.phaseSteps [aria-current] {
+  color: #171717;
+  font-weight: 800;
+}
+.phaseSteps [aria-current] span {
+  background: #222;
+  border-color: #222;
+  color: white;
+  animation: pop 0.34s var(--bounce);
+}
+.phaseSteps [data-past="true"] span {
+  color: #171717;
+  background: #eee;
+  border-color: transparent;
+}
+.phaseSteps button:hover span {
+  border-color: #333;
+  transform: translateY(-2px);
+}
+.phaseTopic {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: clamp(12px, 3.5vh, 40px);
+}
+.phaseTopic h1 {
+  font-size: clamp(21px, 1.77vw, 29px);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  letter-spacing: 0.03em;
+  animation-duration: 0.29s;
+}
+.phaseTopic svg {
+  width: 18px;
+}
+.sampleTag {
+  font-size: 11px;
+  background: #eee;
+  padding: 3px;
+  border-radius: 5px;
+}
+.ticks {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+.ticks button {
+  flex: 1;
+  height: 25px;
+  padding: 0 1.5px;
+}
+.ticks i {
+  background: #dfdfdf;
+  border-radius: 4px;
+  height: 4px;
+  width: 100%;
+  transition:
+    background 0.26s,
+    height 0.26s;
+}
+.ticks [data-previous="true"] i {
+  background: #777;
+}
+.ticks [aria-current] i,
+.ticks button:hover i {
+  height: 9px;
+  background: #222;
+}
+.studioBar {
+  justify-content: space-between;
+  gap: 0;
+  padding: 5px 0;
+  margin-bottom: clamp(12px, 3.5vh, 44px);
+  border-block: 1px solid #ededed;
+}
+.studioBar button {
+  position: relative;
+  flex: 1;
+  height: 42px;
+  color: #343434;
+  border-radius: 10px;
+}
+.studioBar sup {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  font-size: 10px;
+  color: white;
+  background: #333;
+  border-radius: 20px;
+  min-width: 16px;
+  padding: 0 2px;
+}
+.rail footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 0;
+  font-size: clamp(13px, 1vw, 16px);
+}
+.rail footer button {
+  height: 44px;
+  color: #484848;
+  border-radius: 10px;
+  gap: 6px;
+}
+.rail .finish {
+  background: #222;
+  color: white;
+  height: 50px;
+  grid-column: 1/-1;
+  margin-top: 12px;
+  font-size: 16px;
+  gap: 12px;
+  box-shadow:
+    0 4px 0 #080808,
+    0 8px 16px #1112;
+}
+.rail .finish:hover {
+  color: white;
+  background: #333;
+}
+.canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--pad);
+  min-width: 0;
+}
+.grid {
+  display: grid;
+  width: min(100%, calc((100svh - 2 * var(--pad) - 95px) * 1.818));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.grid.single {
+  display: block;
+  width: min(100%, calc((100svh - 2 * var(--pad) - 45px) * 1.818));
+}
+.grid article {
+  min-width: 0;
+  animation-duration: 0.34s;
+}
+.grid .pick {
+  border: 0;
+  box-shadow:
+    0 0 0 1px #1717171a,
+    0 6px 22px #25252512;
+  border-radius: 12px;
+}
+.grid .retained .pick {
+  box-shadow:
+    0 0 0 2px #222,
+    0 6px 22px #25252512;
+}
+.caption {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 40px;
+  padding-bottom: 6px;
+}
+.badge {
+  gap: 9px;
+  margin-right: auto;
+  min-width: 0;
+  color: #404040;
+}
+.badge b {
+  border-radius: 7px;
+  border: 1px solid #d7d7d7;
+  font-weight: 900;
+  background: white;
+  font-size: 13px;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.badge small {
+  font-size: clamp(13px, 1.02vw, 16px);
+}
+.retained .badge b,
+.caption button[aria-pressed="true"] {
+  background: #222;
+  color: white;
+  border-color: #222;
+}
+.caption .icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+.caption .icon svg {
+  width: 17px;
+  height: 17px;
+}
+.caption .icon:hover,
+.rail .tools button:hover {
+  background: #e5e5e5;
+}
+.grid .picked {
+  scale: 1.02;
+  box-shadow: none;
+}
+@media (hover: hover) {
+  .grid .pick:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 0 0 2px #222,
+      0 10px 24px #0002;
+  }
+}
+@media (max-height: 630px) {
+  .plans {
+    display: none;
+  }
+  .phaseTopic {
+    margin-top: 6px;
+  }
+  .rail {
+    padding-block: 12px;
+  }
+  .studioBar {
+    margin-bottom: 6px;
+  }
+  .rail footer button {
+    height: 36px;
+  }
+}
+@media (max-width: 1000px) and (min-width: 761px) and (orientation: landscape) {
+  .step1 {
+    --rail: 180px;
+    --pad: 14px;
+  }
+  .rail {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  .step1 {
+    --pad: clamp(12px, 3.6vw, 22px);
+  }
+  .explore {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: calc(78px + env(safe-area-inset-bottom));
+  }
+  .rail {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    padding: 8px var(--pad);
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid #ddd;
+  }
+  .rail header {
+    display: contents;
+  }
+  .rail .tools {
+    grid-area: 1/2;
+    justify-content: end;
+  }
+  .plans,
+  .rail .brand {
+    display: none;
+  }
+  .phase {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    padding: 0;
+    grid-column: 1/-1;
+    grid-row: 2;
+    gap: 0 10px;
+    align-items: center;
+  }
+  .phaseSteps {
+    width: 135px;
+    grid-row: 1/3;
+  }
+  .phaseSteps button span {
+    width: 32px;
+    height: 32px;
+  }
+  .phaseSteps:before {
+    top: 16px;
+  }
+  .phaseSteps small {
+    font-size: 11px;
+  }
+  .phaseTopic {
+    margin: 0;
+  }
+  .phaseTopic h1 {
+    font-size: 18px;
+  }
+  .ticks button {
+    height: 21px;
+  }
+  .studioBar {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: 200px;
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
+  .studioBar button {
+    max-width: 46px;
+    height: 38px;
+  }
+  .rail footer {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    justify-content: space-evenly;
+    gap: 3px;
+    background: #fffffff7;
+    padding: 9px 6px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid #ddd;
+    z-index: 4;
+  }
+  .rail footer button,
+  .rail footer .finish {
+    margin: 0;
+    font-size: 12px;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 16%;
+    height: 46px;
+  }
+  .rail footer .finish {
+    padding: 0 10px;
+  }
+  .canvas {
+    flex: auto;
+    flex-direction: column;
+    padding-block: 8px;
+  }
+  .grid {
+    width: min(100%, max(310px, calc((100svh - 350px) / 1.1)));
+    grid-template-columns: 1fr;
+    touch-action: pan-y;
+    gap: 10px;
+  }
+  .grid.single {
+    width: 100%;
+  }
+  .grid article:not(.active) {
+    display: none;
+  }
+  .grid.flipped .retained {
+    order: 2;
+  }
+  .caption {
+    height: 38px;
+    padding-bottom: 3px;
+  }
+  .pager {
+    display: flex;
+    gap: 3px;
+    font-size: 14px;
+    margin-top: 12px;
+  }
+  .pager button {
+    height: 40px;
+    min-width: 40px;
+  }
+  .grid .caption button {
+    width: 36px;
+    height: 36px;
+  }
+}
+dialog:has(.zoomTools) {
+  width: min(96vw, max(720px, ((100svh - 305px) * 1.818 + 96px)), 1600px);
+  max-height: 96svh;
+}
+dialog:has(.zoomTools) section {
+  padding-block: 14px;
+}
+dialog:has(.zoomTools) section > .row:first-child {
+  margin-bottom: 8px;
+  padding-block: 6px;
+}
+.zoomSwitch {
+  display: flex;
+  align-items: center;
+}
+.zoomSwitch b,
+.zoomSwitch button {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  width: 36px;
+  border-radius: 10px;
+}
+.zoomSwitch b {
+  background: #222;
+  color: #fff;
+}
+.zoomSwitch svg {
+  width: 18px;
+}
+.zoomSwitch button:hover {
+  background: #eee;
+}
+.zoomDiff summary {
+  gap: 8px;
+  justify-content: center;
+}
+.zoomDiff summary svg {
+  margin: 0;
+}
+dialog .viewer.desktop {
+  width: min(100%, max(600px, (100svh - 305px) * 1.818));
+  max-height: none;
+}
+dialog .viewer {
+  max-height: calc(96svh - 264px);
+}
+dialog:has(.zoomTools) .primary {
+  margin-top: 0;
+}
+@media (max-width: 760px) {
+  .zoomTools .segments {
+    order: -1;
+    flex-basis: 100%;
+  }
+  .zoomTools > button {
+    padding-inline: 5px;
+  }
+  .zoomSwitch button,
+  .zoomSwitch b {
+    width: 30px;
+  }
+  .zoomTools {
+    justify-content: space-evenly;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1150px) and (orientation: landscape) {
+  .step1 {
+    --rail: 182px;
+    --pad: 13px;
+    --gap: 12px;
+  }
+  .rail {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 360px) and (max-height: 690px) {
+  .explore {
+    padding-bottom: 70px;
+  }
+  .phaseSteps button {
+    gap: 2px;
+  }
+  .rail {
+    padding-block: 3px;
+    gap: 2px;
+  }
+  .pager {
+    margin-top: 4px;
+  }
+  .canvas {
+    padding-block: 3px;
+  }
+  .grid {
+    gap: 4px;
+  }
+  .rail footer {
+    padding-block: 6px 10px;
+  }
+}
